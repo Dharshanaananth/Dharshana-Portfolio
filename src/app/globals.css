@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #0284c7;
+  --secondary: #4f46e5;
+  --muted: #64748b;
+  --card: rgba(15, 23, 42, 0.04);
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-strong-bg: rgba(255, 255, 255, 0.85);
+  --glow-primary: 0 0 40px rgba(2, 132, 199, 0.15);
+  --glow-hover: 0 0 30px rgba(2, 132, 199, 0.2);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --hero-blob-1: rgba(2, 132, 199, 0.12);
+  --hero-blob-2: rgba(79, 70, 229, 0.1);
+  --selection-bg: rgba(2, 132, 199, 0.2);
+  --selection-fg: #0f172a;
+  --primary-foreground: #ffffff;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e5e7eb;
+  --primary: #06b6d4;
+  --secondary: #6366f1;
+  --muted: #94a3b8;
+  --card: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-strong-bg: rgba(255, 255, 255, 0.08);
+  --glow-primary: 0 0 40px rgba(6, 182, 212, 0.25), 0 0 80px rgba(99, 102, 241, 0.15);
+  --glow-hover: 0 0 30px rgba(6, 182, 212, 0.35), 0 0 60px rgba(99, 102, 241, 0.2);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --hero-blob-1: rgba(6, 182, 212, 0.2);
+  --hero-blob-2: rgba(99, 102, 241, 0.25);
+  --selection-bg: rgba(6, 182, 212, 0.35);
+  --selection-fg: #fff;
+  --primary-foreground: #0b1220;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-glass-border: var(--glass-border);
+  --color-primary-foreground: var(--primary-foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+html,
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), var(--font-geist-sans), system-ui,
+    sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-strong {
+  background: var(--glass-strong-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--secondary) 50%,
+    var(--primary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-primary {
+  box-shadow: var(--glow-primary);
+}
+
+.glow-hover {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.glow-hover:hover {
+  box-shadow: var(--glow-hover);
+}
+
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  height: 80px;
+  padding: 0 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.skill-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--glass-border));
+  background: color-mix(in srgb, var(--primary) 7%, rgba(255, 255, 255, 0.04));
+  box-shadow:
+    0 4px 24px color-mix(in srgb, var(--primary) 12%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--primary) 10%, transparent),
+    0 0 32px color-mix(in srgb, var(--secondary) 14%, transparent);
+}
+
+.skill-card-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 80%, transparent);
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-card:hover .skill-card-icon {
+  border-color: color-mix(in srgb, var(--primary) 25%, var(--glass-border));
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.skill-card-name {
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--foreground) 90%, transparent);
+  transition: color 0.3s ease;
+}
+
+.skill-card:hover .skill-card-name {
+  color: var(--foreground);
+}
+
+.dark .skill-card {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.dark .skill-card:hover {
+  background: color-mix(in srgb, var(--primary) 9%, rgba(255, 255, 255, 0.04));
+}
+
+.section-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-20 lg:py-28;
+}
+
+.grid-pattern {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 8 8;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+.hero-rotating-text {
+  text-shadow: 0 0 32px rgba(6, 182, 212, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rotating-text {
+    text-shadow: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus\:not-sr-only:focus {
+  position: fixed;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
